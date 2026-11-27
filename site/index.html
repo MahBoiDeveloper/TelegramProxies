@@ -7,6 +7,7 @@
   <meta name="description" content="Ссылки и QR-коды для подключения прокси в Telegram.">
   <title>Прокси для Telegram</title>
   <script src="theme.js"></script>
+  <script src="clipboard.js" defer></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,22 +17,25 @@
         <span class="brand-mark" aria-hidden="true"><span class="arrow-icon"></span></span>
         TelegramProxies
       </a>
-      <div class="theme-switch" role="group" aria-label="Тема оформления" hidden>
-        <button type="button" data-set-theme="light" aria-pressed="false" title="Светлая тема">
-          <span class="theme-icon sun-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Светлая тема</span>
-        </button>
-        <button type="button" data-set-theme="dark" aria-pressed="false" title="Тёмная тема">
-          <span class="theme-icon moon-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Тёмная тема</span>
-        </button>
+      <div class="header-actions">
+        <a class="download-list" href="Proxies.txt" download aria-label="Скачать весь список прокси в TXT">Скачать TXT</a>
+        <div class="theme-switch" role="group" aria-label="Тема оформления" hidden>
+          <button type="button" data-set-theme="light" aria-pressed="false" title="Светлая тема">
+            <span class="theme-icon sun-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Светлая тема</span>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" title="Тёмная тема">
+            <span class="theme-icon moon-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Тёмная тема</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
   <main class="shell">
     <div class="hero">
       <h1>Прокси для <span>Telegram</span></h1>
-      <p>Скопируйте ссылку или отсканируйте QR-код.</p>
+      <p>Скопируйте ссылку нажатием или отсканируйте QR-код. Нажмите на QR-код, чтобы скопировать изображение.</p>
     </div>
     <section aria-labelledby="list-title">
       <div class="list-heading">
@@ -57,5 +61,6 @@ $rows
       </div>
     </section>
   </main>
+  <p class="copy-status" role="status" aria-atomic="true"></p>
 </body>
 </html>

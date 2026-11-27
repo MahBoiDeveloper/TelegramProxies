@@ -73,10 +73,10 @@ def render_row(directory, line_number, link, server, port):
               </a>
             </td>
             <td>
-              <span class="qr-frame">
+              <button class="qr-frame" type="button" aria-label="Скопировать QR-код для {safe_server}:{port}">
                 <img src="{filename}" width="{size}" height="{size}" loading="lazy"
                      alt="QR-код для {safe_server}:{port}">
-              </span>
+              </button>
             </td>
           </tr>"""
 
@@ -90,7 +90,8 @@ def main():
     with TemporaryDirectory(prefix=".site-", dir=ROOT) as temporary:
         output = Path(temporary) / "dist"
         (output / "qr").mkdir(parents=True)
-        for asset in ("styles.css", "theme.js"):
+        shutil.copyfile(SOURCE, output / SOURCE.name)
+        for asset in ("styles.css", "theme.js", "clipboard.js"):
             shutil.copyfile(SITE / asset, output / asset)
         rows = [render_row(output, *proxy) for proxy in proxies]
         index = template.substitute(rows="\n".join(rows), count=len(rows))
