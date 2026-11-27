@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Ссылки и QR-коды для подключения прокси в Telegram.">
+  <title>Прокси для Telegram</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><span class="arrow-icon"></span></span>
+        TelegramProxies
+      </a>
+      <div class="theme-switch" role="group" aria-label="Тема оформления" hidden>
+        <button type="button" data-set-theme="light" aria-pressed="false" title="Светлая тема">
+          <span class="theme-icon sun-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Светлая тема</span>
+        </button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" title="Тёмная тема">
+          <span class="theme-icon moon-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Тёмная тема</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <h1>Прокси для <span>Telegram</span></h1>
+      <p>Откройте ссылку или отсканируйте QR-код для подключения.</p>
+    </div>
+    <section aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Список прокси</h2>
+        <span class="list-count">Всего <strong>$count</strong></span>
+      </div>
+      <div class="table-frame">
+        <table aria-labelledby="list-title">
+          <colgroup>
+            <col>
+            <col class="qr-column">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Ссылка на прокси</th>
+              <th scope="col">QR-код</th>
+            </tr>
+          </thead>
+          <tbody>
+$rows
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
